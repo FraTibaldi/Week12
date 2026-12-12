@@ -7,7 +7,8 @@ class Controller:
         self._model = model
 
     def handle_analizzaProcesso(self, e):
-        pass
+        x = self._view.txtNumUfficiMinimo.value
+        self._model.creaGrafo(x)
 
     def handle_fasiSuccessive(self, e):
         pass

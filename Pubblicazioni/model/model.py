@@ -1,3 +1,5 @@
+import copy
+
 from networkx.algorithms.traversal import dfs_tree
 
 from Pubblicazioni.database.DAO import DAO
@@ -5,6 +7,7 @@ import networkx as nx
 
 class Model:
     def __init__(self):
+        self._nodo_sorgente = None
         self._lista_autori = []
         self._dizionario_autori = {}
         self._grafo = None
@@ -128,7 +131,40 @@ class Model:
 
         return elenco_nodi
 
+    def calcola_percorso_massimo(self, lunghezza):
+        print(lunghezza)
+        print(self._nodo_sorgente)
+        parziale = [self._nodo_sorgente]
 
+        self._percorso_massimo = []
+        self._peso_massimo = -1
+
+        self.ricorsione(lunghezza, parziale)
+
+        return self._percorso_massimo, self._peso_massimo
+
+    def ricorsione(self, lunghezza, parziale):
+        # se ho finito
+        if len(parziale) == lunghezza:
+            peso = self.calcola_peso_percorso(parziale)
+            if peso > self._peso_massimo:
+                self._peso_massimo = peso
+                self._percorso_massimo = copy.deepcopy(parziale)
+        # Non finito quindi ricorro
+
+        for vicino in self._grafo.neighbors(parziale[-1]):
+            if vicino not in parziale:
+                parziale.append(vicino)
+                self.ricorsione(lunghezza, parziale)
+                parziale.pop()
+
+    def calcola_peso_percorso(self, percorso):
+        peso_totale = 0
+        for i in range(len(percorso)):
+            u = percorso[i]
+            v = percorso[i+1]
+            peso_totale += self._grafo[u][v]['p']
+        return peso_totale
 
 
 

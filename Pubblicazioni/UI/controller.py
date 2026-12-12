@@ -37,10 +37,10 @@ class Controller:
             self._view.alert("Devi inserire un id valido!!!")
             return
 
-        nodo_sorgente = self._model._dizionario_autori[19781]
+        self._model._nodo_sorgente = self._model._dizionario_autori[id_autore]
 
         # Usando la funzione del model che si appoggia a NetworkX
-        albero = self._model.calcolaComponenteConnessa(nodo_sorgente)
+        albero = self._model.calcolaComponenteConnessa(self._model._nodo_sorgente)
         lista = albero.nodes
 
         # Usando la funzione del model che implemento in modo ricorsivo
@@ -53,7 +53,18 @@ class Controller:
         for autore in lista:
             self._view._lst_result.controls.append(ft.Text(f"{autore}"))
 
+        if len(lista) >= 2:
+            self._view._ddLun.disabled = False
+            self._view._ddLun.options = [ft.dropdown.Option(str(i)) for i in range(2, min(5, len(lista)) + 1)]
+            self._view._btnSearchPath.disabled = False
+
+
         self._view.update_page()
+
+    def handle_calcola_percorso(self, e):
+        lunghezza = self._view._ddLun.value
+        self._model.calcola_percorso_massimo(lunghezza)
+
 
 
 

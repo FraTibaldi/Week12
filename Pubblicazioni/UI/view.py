@@ -10,6 +10,8 @@ class View:
         self._controller = None
         self._lst_result = None
         self._txtAuthorId = None
+        self._ddLun = None
+        self._btnSearchPath = None
 
     def load_interface(self):
         self._page.controls.append(
@@ -38,6 +40,29 @@ class View:
                 wrap=True,
             )
         )
+        self._ddLun = ft.Dropdown(
+            label="LUN",
+            width=300,
+            border_color="pink",
+            options=[],
+            disabled=True,
+        )
+        self._btnSearchPath = ft.ElevatedButton(
+            text="Cerca cammino",
+            on_click=self._controller.handle_calcola_percorso,
+            bgcolor="pink",
+            color="white",
+            width=270,
+            disabled=True,
+        )
+        self._page.controls.append(
+            ft.Row(
+                [self._ddLun, self._btnSearchPath],
+                alignment=ft.MainAxisAlignment.CENTER,
+                wrap=True,
+            )
+        )
+
         self._lst_result = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
         self._page.controls.append(self._lst_result)
         self.update_page()
